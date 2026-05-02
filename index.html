@@ -9,7 +9,7 @@
 body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
-    background: #0f0f14;
+    background: radial-gradient(circle at top, #ff758c, #0f0f14);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -56,12 +56,11 @@ body {
 
 h1 {
     font-size: 22px;
-    margin-bottom: 10px;
 }
 
 /* Button */
 button {
-    margin-top: 15px;
+    margin-top: 12px;
     padding: 10px 20px;
     border-radius: 25px;
     border: none;
@@ -71,16 +70,17 @@ button {
     cursor: pointer;
 }
 
-/* Hidden message */
+/* Message */
 #message {
     display: none;
     margin-top: 15px;
     font-size: 14px;
     line-height: 1.6;
     color: #ddd;
+    min-height: 120px;
 }
 
-/* Bottom bar */
+/* Footer */
 .footer {
     position: absolute;
     bottom: 10px;
@@ -122,17 +122,13 @@ button {
 
         <h1>🎉 Happy Birthday My Love ❤️</h1>
 
-        <button onclick="showMessage()">Open Message 💌</button>
+        <button onclick="startExperience()">Open Message 💌</button>
+        <button onclick="playMusic()">Play Music 🎵</button>
 
-        <div id="message">
-            Dear Aishwarya ❤️ <br><br>
-            On your special day, I just want to say…  
-            You are the most beautiful part of my life 💕 <br><br>
+        <div id="message"></div>
 
-            💖 I am so lucky to have you in my life. <br>
-            Happy Birthday once again! 💖 <br><br>
-
-            — Yours Forever, Kuldip 💍
+        <div style="margin-top:10px; font-size:12px; opacity:0.7;">
+            Every moment with you is my favorite ❤️
         </div>
 
     </div>
@@ -141,13 +137,60 @@ button {
 
 </div>
 
+<audio id="music">
+    <source src="your-song.mp3">
+</audio>
+
 <script>
-// Show message
-function showMessage() {
+// Typing text
+const text = `Dear Aishwarya ❤️
+
+On your special day, I just want to say…
+You are the most beautiful part of my life 💕
+
+I am so lucky to have you in my life.
+Happy Birthday once again! 💖
+
+— Yours Forever, Kuldip 💍`;
+
+let i = 0;
+
+// Start full experience
+function startExperience() {
     document.getElementById("message").style.display = "block";
+    typeWriter();
+    heartBurst();
 }
 
-// Subtle hearts
+// Typing effect
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+
+// Heart burst
+function heartBurst() {
+    for (let i = 0; i < 15; i++) {
+        let h = document.createElement("div");
+        h.innerHTML = "❤️";
+        h.style.position = "absolute";
+        h.style.left = "50%";
+        h.style.top = "50%";
+        h.style.fontSize = "20px";
+        h.style.opacity = "0.8";
+        h.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*-200}px)`;
+        h.style.transition = "1.5s ease";
+
+        document.querySelector(".app").appendChild(h);
+
+        setTimeout(() => h.remove(), 1500);
+    }
+}
+
+// Floating hearts (soft)
 setInterval(() => {
     let h = document.createElement("div");
     h.className = "heart";
@@ -158,6 +201,11 @@ setInterval(() => {
 
     setTimeout(() => h.remove(), 5000);
 }, 900);
+
+// Music
+function playMusic(){
+    document.getElementById("music").play();
+}
 </script>
 
 </body>
