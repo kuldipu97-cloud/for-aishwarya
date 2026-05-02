@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+    background: #0f0f14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* App container */
+.app {
+    width: 360px;
+    height: 640px;
+    background: #1c1c24;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header */
+.header {
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Image */
+.photo {
+    width: 90%;
+    margin: auto;
+    margin-top: 10px;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Content */
+.content {
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #ff4d6d, #ff758c);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Hidden message */
+#message {
+    display: none;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+/* Bottom bar */
+.footer {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 12px;
+    opacity: 0.5;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-600px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">❤️ For You</div>
+
+    <div class="photo">
+        <img src="photo.jpg">
+    </div>
+
+    <div class="content">
+
+        <h1>🎉 Happy Birthday My Love ❤️</h1>
+
+        <button onclick="showMessage()">Open Message 💌</button>
+
+        <div id="message">
+            Dear Aishwarya ❤️ <br><br>
+            On your special day, I just want to say…  
+            You are the most beautiful part of my life 💕 <br><br>
+
+            💖 I am so lucky to have you in my life. <br>
+            Happy Birthday once again! 💖 <br><br>
+
+            — Yours Forever, Kuldip 💍
+        </div>
+
+    </div>
+
+    <div class="footer">Made with ❤️</div>
+
+</div>
+
+<script>
+// Show message
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+// Subtle hearts
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "%";
+
+    document.querySelector(".app").appendChild(h);
+
+    setTimeout(() => h.remove(), 5000);
+}, 900);
+</script>
+
+</body>
+</html>
